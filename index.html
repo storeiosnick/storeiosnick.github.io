@@ -1,0 +1,2874 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop Nick iOS - AIM Filza</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6C63FF;
+            --secondary: #FF6B9D;
+            --dark: #0a0a1a;
+            --glass: rgba(255, 255, 255, 0.08);
+            --glass-border: rgba(255, 255, 255, 0.12);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--dark);
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: #fff;
+        }
+
+        .snowflake {
+            position: fixed;
+            color: #fff;
+            font-size: 1.5rem;
+            top: -10%;
+            animation: fall linear infinite;
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.8;
+            text-shadow: 0 0 10px rgba(255,255,255,0.3);
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(0) rotate(0deg) scale(1);
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(110vh) rotate(720deg) scale(0.5);
+                opacity: 0.2;
+            }
+        }
+
+        .bg-gradient-animated {
+            background: linear-gradient(135deg, #0a0a1a 0%, #1a1a3e 30%, #2d1b4e 60%, #1a1a3e 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            min-height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: -1;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .glass {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+        }
+
+        .navbar-custom {
+            background: rgba(10, 10, 26, 0.9) !important;
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            padding: 15px 0;
+        }
+
+        .navbar-brand {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            font-size: 1.8rem;
+            background: linear-gradient(135deg, #6C63FF, #FF6B9D);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .navbar-brand i {
+            -webkit-text-fill-color: initial;
+            color: #6C63FF;
+        }
+
+        .btn-glow {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-glow::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(135deg, #6C63FF, #FF6B9D, #6C63FF);
+            background-size: 300% 300%;
+            animation: borderGlow 3s ease infinite;
+            border-radius: 14px;
+            z-index: -1;
+            opacity: 0.7;
+        }
+
+        @keyframes borderGlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .btn-primary-glow {
+            background: linear-gradient(135deg, #6C63FF, #5a52d5);
+            color: white;
+            box-shadow: 0 4px 25px rgba(108, 99, 255, 0.3);
+        }
+
+        .btn-primary-glow:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 8px 35px rgba(108, 99, 255, 0.5);
+            color: white;
+        }
+
+        .btn-success-glow {
+            background: linear-gradient(135deg, #00b894, #00a381);
+            color: white;
+            box-shadow: 0 4px 25px rgba(0, 184, 148, 0.3);
+        }
+
+        .btn-success-glow:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 8px 35px rgba(0, 184, 148, 0.5);
+            color: white;
+        }
+
+        .btn-danger-glow {
+            background: linear-gradient(135deg, #fd79a8, #e17055);
+            color: white;
+            box-shadow: 0 4px 25px rgba(253, 121, 168, 0.3);
+        }
+
+        .btn-danger-glow:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 8px 35px rgba(253, 121, 168, 0.5);
+            color: white;
+        }
+
+        .btn-warning-glow {
+            background: linear-gradient(135deg, #fdcb6e, #f39c12);
+            color: #2d3436;
+            box-shadow: 0 4px 25px rgba(253, 203, 110, 0.3);
+        }
+
+        .btn-warning-glow:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 8px 35px rgba(253, 203, 110, 0.5);
+            color: #2d3436;
+        }
+
+        .btn-bought {
+            background: linear-gradient(135deg, #00b894, #00a381);
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: default;
+            opacity: 0.8;
+        }
+
+        .btn-bought:hover {
+            transform: none;
+            box-shadow: none;
+            color: white;
+        }
+
+        .product-card {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 25px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: rgba(108, 99, 255, 0.5);
+            box-shadow: 0 20px 60px rgba(108, 99, 255, 0.2);
+        }
+
+        .product-card .icon-wrapper {
+            width: 70px;
+            height: 70px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, rgba(108, 99, 255, 0.2), rgba(255, 107, 157, 0.2));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+
+        .product-card .price-tag {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #6C63FF, #FF6B9D);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .product-card .badge-status {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(0, 184, 148, 0.2);
+            color: #00b894;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            border: 1px solid rgba(0, 184, 148, 0.3);
+        }
+
+        .product-card .badge-status.bought {
+            background: rgba(0, 184, 148, 0.3);
+            color: #00b894;
+            border-color: #00b894;
+        }
+
+        .file-type-badge {
+            display: inline-block;
+            padding: 4px 15px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            margin: 5px 5px 5px 0;
+        }
+
+        .file-type-badge.ffth {
+            background: rgba(108, 99, 255, 0.2);
+            color: #6C63FF;
+            border: 1px solid rgba(108, 99, 255, 0.3);
+        }
+
+        .file-type-badge.ffm {
+            background: rgba(255, 107, 157, 0.2);
+            color: #FF6B9D;
+            border: 1px solid rgba(255, 107, 157, 0.3);
+        }
+
+        .file-type-badge.dpi {
+            background: rgba(0, 184, 148, 0.2);
+            color: #00b894;
+            border: 1px solid rgba(0, 184, 148, 0.3);
+        }
+
+        .admin-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .stat-card .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #6C63FF, #FF6B9D);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .modal-content {
+            background: rgba(10, 10, 30, 0.95);
+            backdrop-filter: blur(30px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            color: white;
+        }
+
+        .modal-header {
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .modal-footer {
+            border-top: 1px solid var(--glass-border);
+        }
+
+        .form-control {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--glass-border);
+            color: white;
+            border-radius: 12px;
+            padding: 12px 18px;
+        }
+
+        .form-control:focus {
+            background: rgba(255,255,255,0.08);
+            border-color: #6C63FF;
+            box-shadow: 0 0 0 3px rgba(108, 99, 255, 0.2);
+            color: white;
+        }
+
+        .form-control::placeholder {
+            color: rgba(255,255,255,0.4);
+        }
+
+        .form-select {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--glass-border);
+            color: white;
+            border-radius: 12px;
+            padding: 12px 18px;
+        }
+
+        .form-select option {
+            background: #1a1a3e;
+        }
+
+        .form-select:focus {
+            background: rgba(255,255,255,0.08);
+            border-color: #6C63FF;
+            box-shadow: 0 0 0 3px rgba(108, 99, 255, 0.2);
+            color: white;
+        }
+
+        .nav-tabs .nav-link {
+            color: rgba(255,255,255,0.6);
+            border: none;
+            padding: 12px 24px;
+            border-radius: 12px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .nav-tabs .nav-link:hover {
+            color: white;
+            background: rgba(255,255,255,0.05);
+        }
+
+        .nav-tabs .nav-link.active {
+            background: linear-gradient(135deg, #6C63FF, #FF6B9D);
+            color: white;
+            box-shadow: 0 4px 25px rgba(108, 99, 255, 0.3);
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(255,255,255,0.05);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #6C63FF, #FF6B9D);
+            border-radius: 10px;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        .delay-1 { animation-delay: 0.1s; }
+        .delay-2 { animation-delay: 0.2s; }
+        .delay-3 { animation-delay: 0.3s; }
+        .delay-4 { animation-delay: 0.4s; }
+
+        .contact-card {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 25px;
+            transition: all 0.3s ease;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(108, 99, 255, 0.3);
+            box-shadow: 0 10px 40px rgba(108, 99, 255, 0.15);
+        }
+
+        .contact-card .contact-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin: 0 auto 15px;
+        }
+
+        .contact-card .contact-icon.zalo {
+            background: rgba(0, 184, 148, 0.2);
+            color: #00b894;
+        }
+
+        .contact-card .contact-icon.discord {
+            background: rgba(88, 101, 242, 0.2);
+            color: #5865F2;
+        }
+
+        .contact-card .contact-icon.bank {
+            background: rgba(108, 99, 255, 0.2);
+            color: #6C63FF;
+        }
+
+        .user-status {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .user-status.active {
+            background: rgba(0, 184, 148, 0.2);
+            color: #00b894;
+            border: 1px solid rgba(0, 184, 148, 0.3);
+        }
+
+        .user-status.banned {
+            background: rgba(253, 121, 168, 0.2);
+            color: #fd79a8;
+            border: 1px solid rgba(253, 121, 168, 0.3);
+        }
+
+        .file-upload-area {
+            border: 2px dashed var(--glass-border);
+            border-radius: 12px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .file-upload-area:hover {
+            border-color: #6C63FF;
+            background: rgba(108, 99, 255, 0.05);
+        }
+
+        .file-upload-area.dragover {
+            border-color: #6C63FF;
+            background: rgba(108, 99, 255, 0.1);
+        }
+
+        .file-upload-area.video-area {
+            border-color: #FF6B9D;
+        }
+
+        .file-upload-area.video-area:hover {
+            border-color: #FF6B9D;
+            background: rgba(255, 107, 157, 0.05);
+        }
+
+        .file-upload-area.file-area {
+            border-color: #6C63FF;
+        }
+
+        .file-upload-area.file-area:hover {
+            border-color: #6C63FF;
+            background: rgba(108, 99, 255, 0.05);
+        }
+
+        .download-btn {
+            background: linear-gradient(135deg, #00b894, #00a381);
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        .download-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(0, 184, 148, 0.4);
+            color: white;
+        }
+
+        .video-preview {
+            max-width: 100%;
+            border-radius: 12px;
+            margin-top: 10px;
+        }
+
+        .dpi-install-info {
+            background: rgba(0, 184, 148, 0.1);
+            border: 1px solid rgba(0, 184, 148, 0.2);
+            border-radius: 12px;
+            padding: 15px;
+            margin-top: 10px;
+        }
+
+        .dpi-install-info .step {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 0;
+            color: #00b894;
+        }
+
+        .dpi-install-info .step i {
+            width: 25px;
+            color: #00b894;
+        }
+
+        .dpi-install-info .step .text-white-50 {
+            color: rgba(255,255,255,0.7) !important;
+        }
+
+        .success-icon {
+            font-size: 4rem;
+            color: #00b894;
+            margin-bottom: 15px;
+            animation: pulse 1.5s ease infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        .success-modal .modal-content {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .order-info {
+            background: rgba(255,255,255,0.05);
+            border-radius: 12px;
+            padding: 15px;
+            margin: 15px 0;
+        }
+
+        .order-info .label {
+            color: rgba(255,255,255,0.5);
+            font-size: 0.85rem;
+        }
+
+        .order-info .value {
+            color: white;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .game-card-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin: 0 auto 10px;
+        }
+
+        .game-card-icon.garena {
+            background: rgba(255, 0, 0, 0.2);
+            color: #ff0000;
+        }
+
+        .game-card-icon.zing {
+            background: rgba(0, 150, 255, 0.2);
+            color: #0096ff;
+        }
+
+        .file-info-display {
+            background: rgba(0, 184, 148, 0.1);
+            border: 1px solid rgba(0, 184, 148, 0.2);
+            border-radius: 8px;
+            padding: 10px 15px;
+            margin-top: 10px;
+            display: none;
+        }
+
+        .file-info-display.show {
+            display: block;
+        }
+
+        .save-notice {
+            background: rgba(108, 99, 255, 0.1);
+            border: 1px solid rgba(108, 99, 255, 0.2);
+            border-radius: 8px;
+            padding: 8px 15px;
+            font-size: 0.8rem;
+            color: #6C63FF;
+        }
+
+        .bank-info-box {
+            background: rgba(255, 215, 0, 0.05);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            border-radius: 12px;
+            padding: 15px;
+        }
+
+        .bank-info-box .label {
+            color: rgba(255,255,255,0.5);
+            font-size: 0.8rem;
+        }
+
+        .bank-info-box .value {
+            color: white;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .bank-info-box .highlight {
+            color: #fdcb6e;
+        }
+
+        .card-detail-box {
+            background: rgba(0, 184, 148, 0.05);
+            border: 1px solid rgba(0, 184, 148, 0.15);
+            border-radius: 8px;
+            padding: 10px 15px;
+            margin-top: 8px;
+        }
+
+        .card-detail-box .detail-label {
+            color: rgba(255,255,255,0.4);
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .card-detail-box .detail-value {
+            color: #00b894;
+            font-weight: 600;
+            font-family: 'Courier New', monospace;
+            font-size: 1.1rem;
+        }
+
+        .transaction-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .transaction-card:hover {
+            background: rgba(255,255,255,0.06);
+            border-color: rgba(108, 99, 255, 0.2);
+        }
+
+        .login-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.85);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .login-overlay.show {
+            display: flex;
+        }
+
+        .login-overlay-box {
+            max-width: 500px;
+            padding: 40px;
+            text-align: center;
+            position: relative;
+            z-index: 1001;
+            pointer-events: auto;
+        }
+
+        .login-overlay-box .icon {
+            font-size: 4rem;
+            color: #6C63FF;
+            margin-bottom: 20px;
+        }
+
+        .modal {
+            z-index: 2000 !important;
+        }
+
+        .modal-backdrop {
+            z-index: 1999 !important;
+        }
+
+        .login-overlay .btn {
+            pointer-events: auto;
+            cursor: pointer;
+        }
+
+        .content-blur {
+            filter: blur(5px);
+            pointer-events: none;
+            user-select: none;
+        }
+
+        .security-badge {
+            background: rgba(108, 99, 255, 0.1);
+            border: 1px solid rgba(108, 99, 255, 0.2);
+            border-radius: 8px;
+            padding: 4px 12px;
+            font-size: 0.7rem;
+            color: #6C63FF;
+        }
+
+        @media (max-width: 768px) {
+            .navbar-brand {
+                font-size: 1.2rem;
+            }
+            .product-card .price-tag {
+                font-size: 1.3rem;
+            }
+            .admin-stats {
+                grid-template-columns: 1fr 1fr;
+            }
+            .login-overlay-box {
+                padding: 20px;
+                margin: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Login Overlay -->
+<div class="login-overlay" id="loginOverlay">
+    <div class="glass login-overlay-box">
+        <div class="icon">
+            <i class="fas fa-lock"></i>
+        </div>
+        <h3 class="fw-bold">Vui lòng đăng nhập</h3>
+        <p class="text-white-50">Bạn cần đăng nhập để sử dụng dịch vụ</p>
+        <button class="btn btn-primary-glow mt-3" onclick="openLoginModal()">
+            <i class="fas fa-sign-in-alt me-2"></i>Đăng nhập ngay
+        </button>
+        <p class="text-white-50 small mt-3">
+            <i class="fas fa-shield-alt me-1"></i>
+            Bảo mật cao - Chỉ admin mới có quyền quản trị
+        </p>
+    </div>
+</div>
+
+<!-- Snow Effect -->
+<div id="snowContainer"></div>
+
+<!-- Background -->
+<div class="bg-gradient-animated"></div>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-custom fixed-top">
+    <div class="container">
+        <a class="navbar-brand" href="#">
+            <i class="fas fa-crown me-2"></i>ShopNick iOS
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto align-items-center gap-2">
+                <li class="nav-item">
+                    <a class="nav-link text-white-50" href="#" id="navHome"><i class="fas fa-home"></i> Trang chủ</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-white-50" href="#" id="navContact"><i class="fas fa-phone"></i> Liên hệ</a>
+                </li>
+                <li class="nav-item" id="ordersNav" style="display:none;">
+                    <a class="nav-link text-white-50" href="#" id="navOrders"><i class="fas fa-history"></i> Đơn hàng</a>
+                </li>
+                <li class="nav-item" id="adminMenu" style="display:none;">
+                    <a class="nav-link text-white-50" href="#" id="navAdmin"><i class="fas fa-crown text-warning"></i> Admin</a>
+                </li>
+                <li class="nav-item" id="userMenu" style="display:none;">
+                    <a class="nav-link text-white-50" href="#" id="navBalance">
+                        <i class="fas fa-wallet"></i> 
+                        <span id="userBalance" class="fw-bold text-success">0đ</span>
+                    </a>
+                </li>
+                <li class="nav-item" id="loginBtn" style="display:none;">
+                    <a class="nav-link btn btn-primary-glow text-white px-4" href="#" data-bs-toggle="modal" data-bs-target="#loginModal">
+                        <i class="fas fa-sign-in-alt"></i> Đăng nhập
+                    </a>
+                </li>
+                <li class="nav-item" id="logoutBtn" style="display:none;">
+                    <a class="nav-link btn btn-danger-glow text-white px-4" href="#" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i> Đăng xuất
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- Main Content -->
+<div class="container" style="margin-top: 100px;" id="mainContent">
+    <!-- Hero Section -->
+    <div class="glass p-5 mb-4 text-center fade-in-up">
+        <h1 class="display-4 fw-bold mb-3">
+            <span style="background: linear-gradient(135deg, #6C63FF, #FF6B9D); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
+                ShopNick iOS
+            </span>
+        </h1>
+        <p class="text-white-50 fs-5">Chuyên bán file AIM Filza - Hỗ trợ 24/7</p>
+        <div class="d-flex justify-content-center gap-3 mt-3 flex-wrap">
+            <span class="badge bg-primary p-2 px-3"><i class="fas fa-shield-alt me-1"></i>Bảo mật cao</span>
+            <span class="badge bg-success p-2 px-3"><i class="fas fa-bolt me-1"></i>Giao dịch nhanh</span>
+            <span class="badge bg-info p-2 px-3"><i class="fas fa-headset me-1"></i>Hỗ trợ 24/7</span>
+        </div>
+        <div class="mt-3">
+            <span class="badge bg-primary"><i class="fas fa-database me-1"></i>Dữ liệu được lưu tự động</span>
+            <span class="badge bg-warning text-dark ms-2"><i class="fas fa-sync me-1"></i>Đồng bộ toàn bộ thiết bị</span>
+            <span class="security-badge ms-2"><i class="fas fa-shield-alt me-1"></i>Bảo mật</span>
+        </div>
+    </div>
+
+    <!-- Filter Section -->
+    <div class="glass p-4 mb-4 fade-in-up delay-1">
+        <div class="row align-items-center">
+            <div class="col-md-6">
+                <h5 class="mb-0"><i class="fas fa-filter me-2 text-primary"></i>Lọc theo loại file:</h5>
+            </div>
+            <div class="col-md-6">
+                <div class="d-flex gap-2 flex-wrap">
+                    <button class="btn btn-primary-glow btn-sm" onclick="filterProducts('all')">
+                        <i class="fas fa-th-list me-1"></i>Tất cả
+                    </button>
+                    <button class="btn btn-outline-primary btn-sm" onclick="filterProducts('ffth')" style="border-color: #6C63FF; color: #6C63FF;">
+                        <i class="fas fa-file-code me-1"></i>FFTH
+                    </button>
+                    <button class="btn btn-outline-danger btn-sm" onclick="filterProducts('ffm')" style="border-color: #FF6B9D; color: #FF6B9D;">
+                        <i class="fas fa-file-video me-1"></i>FFM
+                    </button>
+                    <button class="btn btn-outline-success btn-sm" onclick="filterProducts('dpi')" style="border-color: #00b894; color: #00b894;">
+                        <i class="fas fa-cog me-1"></i>DPI
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Section -->
+    <div class="glass p-4 mb-4 fade-in-up delay-2" id="contactSection">
+        <h3 class="text-center mb-4">
+            <i class="fas fa-address-card me-2 text-primary"></i>Thông tin liên hệ
+        </h3>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="contact-card text-center">
+                    <div class="contact-icon zalo">
+                        <i class="fab fa-zing"></i>
+                    </div>
+                    <h5 class="fw-bold">Zalo</h5>
+                    <p class="text-primary fs-5 fw-bold">0363087817</p>
+                    <span class="badge bg-success">Online 24/7</span>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="contact-card text-center">
+                    <div class="contact-icon discord">
+                        <i class="fab fa-discord"></i>
+                    </div>
+                    <h5 class="fw-bold">Discord</h5>
+                    <p class="text-primary fs-5 fw-bold">@nickdzvc</p>
+                    <span class="badge bg-info">Kết bạn ngay</span>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="contact-card text-center">
+                    <div class="contact-icon bank">
+                        <i class="fas fa-university"></i>
+                    </div>
+                    <h5 class="fw-bold">MB Bank</h5>
+                    <p class="text-warning fs-6 fw-bold">0373159984</p>
+                    <p class="text-white-50 small">HUYNH PHUC KHANG</p>
+                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=0373159984" alt="QR" class="mt-2" style="border-radius: 12px; max-width: 100px;">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Products Grid -->
+    <h2 class="text-center mb-4 fade-in-up delay-3">
+        <i class="fas fa-store me-2 text-primary"></i>Danh sách file
+    </h2>
+    <div class="row g-4" id="productsContainer">
+        <!-- Products will be loaded here -->
+    </div>
+</div>
+
+<!-- Confirm Purchase Modal -->
+<div class="modal fade" id="confirmModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title"><i class="fas fa-question-circle me-2 text-warning"></i>Xác nhận mua file</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body" id="confirmModalBody">
+                <!-- Dynamic content -->
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                <button class="btn btn-success-glow" id="confirmBuyBtn" onclick="confirmPurchase()">
+                    <i class="fas fa-check me-1"></i>Xác nhận mua
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Success Modal -->
+<div class="modal fade success-modal" id="successModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-body">
+                <div class="success-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <h4 class="fw-bold">Mua file thành công!</h4>
+                <p class="text-white-50">Bạn đã mua file thành công.</p>
+                <div class="order-info" id="successOrderInfo">
+                    <!-- Dynamic order info -->
+                </div>
+                <button class="btn btn-primary-glow w-100 mt-3" data-bs-dismiss="modal">
+                    <i class="fas fa-check me-1"></i>Đóng
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Orders Modal -->
+<div class="modal fade" id="ordersModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title"><i class="fas fa-history me-2 text-primary"></i>Lịch sử đơn hàng</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body" id="ordersList">
+                <!-- Dynamic orders -->
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Login Modal -->
+<div class="modal fade" id="loginModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title"><i class="fas fa-user-circle me-2 text-primary"></i>Đăng nhập / Đăng ký</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <ul class="nav nav-tabs mb-4" id="loginTabs">
+                    <li class="nav-item">
+                        <a class="nav-link active" data-bs-toggle="tab" href="#loginTab"><i class="fas fa-sign-in-alt me-1"></i>Đăng nhập</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" data-bs-toggle="tab" href="#registerTab"><i class="fas fa-user-plus me-1"></i>Đăng ký</a>
+                    </li>
+                </ul>
+                <div class="tab-content">
+                    <div class="tab-pane fade show active" id="loginTab">
+                        <form id="loginForm">
+                            <div class="mb-3">
+                                <label class="form-label">Tên đăng nhập</label>
+                                <input type="text" class="form-control" id="loginUsername" placeholder="Nhập tên đăng nhập">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Mật khẩu</label>
+                                <input type="password" class="form-control" id="loginPassword" placeholder="Nhập mật khẩu">
+                            </div>
+                            <button type="submit" class="btn btn-primary-glow w-100">Đăng nhập</button>
+                        </form>
+                        <hr class="border-secondary">
+                        <div class="text-center">
+                            <p class="text-white-50">Hoặc đăng nhập bằng</p>
+                            <div class="row g-2">
+                                <div class="col-6">
+                                    <div class="glass p-3 text-center" onclick="googleLogin()" style="cursor: pointer;">
+                                        <i class="fab fa-google text-danger me-2"></i> Google
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="glass p-3 text-center" onclick="facebookLogin()" style="cursor: pointer;">
+                                        <i class="fab fa-facebook text-primary me-2"></i> Facebook
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tab-pane fade" id="registerTab">
+                        <form id="registerForm">
+                            <div class="mb-3">
+                                <label class="form-label">Email</label>
+                                <input type="email" class="form-control" id="regEmail" placeholder="Nhập email thật" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Tên đăng nhập</label>
+                                <input type="text" class="form-control" id="regUsername" placeholder="Chọn tên đăng nhập" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Mật khẩu</label>
+                                <input type="password" class="form-control" id="regPassword" placeholder="Nhập mật khẩu" required>
+                            </div>
+                            <button type="submit" class="btn btn-success-glow w-100">Đăng ký</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Deposit Modal -->
+<div class="modal fade" id="depositModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title"><i class="fas fa-coins me-2 text-warning"></i>Nạp tiền</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <ul class="nav nav-tabs mb-4" id="depositTabs">
+                    <li class="nav-item">
+                        <a class="nav-link active" data-bs-toggle="tab" href="#bankTab"><i class="fas fa-university me-1"></i>Ngân hàng</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" data-bs-toggle="tab" href="#cardTab"><i class="fas fa-credit-card me-1"></i>Thẻ cào</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" data-bs-toggle="tab" href="#gameCardTab"><i class="fas fa-gamepad me-1"></i>Thẻ game</a>
+                    </li>
+                </ul>
+                <div class="tab-content">
+                    <div class="tab-pane fade show active" id="bankTab">
+                        <div class="text-center">
+                            <div class="bank-info-box mb-3">
+                                <div class="row">
+                                    <div class="col-6 text-start">
+                                        <div class="label">Ngân hàng</div>
+                                        <div class="value highlight">MB Bank</div>
+                                    </div>
+                                    <div class="col-6 text-end">
+                                        <div class="label">Số tài khoản</div>
+                                        <div class="value highlight">0373159984</div>
+                                    </div>
+                                    <div class="col-12 text-start mt-2">
+                                        <div class="label">Chủ tài khoản</div>
+                                        <div class="value">HUYNH PHUC KHANG</div>
+                                    </div>
+                                    <div class="col-12 text-start mt-2">
+                                        <div class="label">Nội dung chuyển khoản</div>
+                                        <div class="value" style="font-size:0.9rem; word-break:break-all; background:rgba(255,215,0,0.1); padding:8px; border-radius:8px;">
+                                            <span id="bankContent">NAP TIEN SHOP</span>
+                                            <button class="btn btn-sm btn-outline-warning ms-2" onclick="copyBankContent()"><i class="fas fa-copy"></i></button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=0373159984" alt="QR Code" class="qr-code mb-3" style="border-radius: 16px; max-width: 200px;">
+                            <div class="mt-3">
+                                <input type="number" class="form-control mb-2" id="bankAmount" placeholder="Nhập số tiền cần nạp">
+                                <button class="btn btn-success-glow w-100" onclick="bankTransfer()">
+                                    <i class="fas fa-check me-1"></i>Tôi đã chuyển khoản
+                                </button>
+                                <p class="text-white-50 small mt-2">
+                                    <i class="fas fa-info-circle me-1"></i>
+                                    Vui lòng chuyển đúng nội dung để được duyệt nhanh
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tab-pane fade" id="cardTab">
+                        <div class="text-center">
+                            <div class="glass p-4 mb-3">
+                                <p class="fw-bold">Nạp thẻ cào</p>
+                                <p class="text-white-50 small">Chiết khấu 20% sau khi admin duyệt</p>
+                            </div>
+                            <div class="mb-3">
+                                <select class="form-select" id="cardType">
+                                    <option value="viettel">Viettel</option>
+                                    <option value="mobifone">Mobifone</option>
+                                    <option value="vinaphone">Vinaphone</option>
+                                </select>
+                            </div>
+                            <input type="text" class="form-control mb-2" id="cardCode" placeholder="Mã thẻ">
+                            <input type="text" class="form-control mb-2" id="cardSerial" placeholder="Seri thẻ">
+                            <input type="number" class="form-control mb-2" id="cardAmount" placeholder="Mệnh giá thẻ">
+                            <button class="btn btn-success-glow w-100" onclick="cardDeposit()">
+                                <i class="fas fa-credit-card me-1"></i>Nạp thẻ
+                            </button>
+                            <p class="text-white-50 small mt-2">
+                                <i class="fas fa-info-circle me-1"></i>
+                                Sau khi nạp, admin sẽ kiểm tra và duyệt
+                            </p>
+                        </div>
+                    </div>
+                    <div class="tab-pane fade" id="gameCardTab">
+                        <div class="text-center">
+                            <div class="glass p-4 mb-3">
+                                <p class="fw-bold">Nạp thẻ game</p>
+                                <p class="text-white-50 small">Chiết khấu 15% sau khi admin duyệt</p>
+                            </div>
+                            <div class="mb-3">
+                                <select class="form-select" id="gameCardType">
+                                    <option value="garena">Garena</option>
+                                    <option value="zing">Zing</option>
+                                </select>
+                            </div>
+                            <input type="text" class="form-control mb-2" id="gameCardCode" placeholder="Mã thẻ game">
+                            <input type="text" class="form-control mb-2" id="gameCardSerial" placeholder="Seri thẻ">
+                            <input type="number" class="form-control mb-2" id="gameCardAmount" placeholder="Mệnh giá thẻ">
+                            <button class="btn btn-warning-glow w-100" onclick="gameCardDeposit()">
+                                <i class="fas fa-gamepad me-1"></i>Nạp thẻ game
+                            </button>
+                            <p class="text-white-50 small mt-2">
+                                <i class="fas fa-info-circle me-1"></i>
+                                Sau khi nạp, admin sẽ kiểm tra và duyệt
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Admin Modal -->
+<div class="modal fade" id="adminModal" tabindex="-1">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title"><i class="fas fa-crown me-2 text-warning"></i>Quản lý Admin</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="admin-stats" id="adminStats">
+                    <div class="stat-card">
+                        <div class="stat-number" id="totalProducts">0</div>
+                        <div class="text-white-50">Tổng file</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="totalUsers">0</div>
+                        <div class="text-white-50">Người dùng</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="pendingCount">0</div>
+                        <div class="text-white-50">Giao dịch chờ</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="totalRevenue">0đ</div>
+                        <div class="text-white-50">Doanh thu</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="totalOrders">0</div>
+                        <div class="text-white-50">Đơn hàng</div>
+                    </div>
+                </div>
+
+                <ul class="nav nav-tabs mb-4">
+                    <li class="nav-item">
+                        <a class="nav-link active" data-bs-toggle="tab" href="#pendingTrans"><i class="fas fa-clock me-1"></i>Giao dịch chờ</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" data-bs-toggle="tab" href="#manageProducts"><i class="fas fa-box me-1"></i>Quản lý file</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" data-bs-toggle="tab" href="#manageUsers"><i class="fas fa-users me-1"></i>Quản lý user</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" data-bs-toggle="tab" href="#allOrders"><i class="fas fa-list me-1"></i>Tất cả đơn hàng</a>
+                    </li>
+                </ul>
+
+                <div class="tab-content">
+                    <div class="tab-pane fade show active" id="pendingTrans">
+                        <div id="pendingTransactions">
+                            <p class="text-white-50 text-center">Không có giao dịch chờ</p>
+                        </div>
+                    </div>
+                    <div class="tab-pane fade" id="manageProducts">
+                        <div class="mb-3">
+                            <button class="btn btn-primary-glow" onclick="showAddProductModal()">
+                                <i class="fas fa-plus me-1"></i>Thêm file mới
+                            </button>
+                            <span class="save-notice ms-2"><i class="fas fa-save me-1"></i>Dữ liệu tự động lưu</span>
+                        </div>
+                        <div id="productManagement">
+                            <p class="text-white-50 text-center">Danh sách file</p>
+                        </div>
+                    </div>
+                    <div class="tab-pane fade" id="manageUsers">
+                        <div id="userManagement">
+                            <p class="text-white-50 text-center">Danh sách người dùng</p>
+                        </div>
+                    </div>
+                    <div class="tab-pane fade" id="allOrders">
+                        <div id="allOrdersList">
+                            <p class="text-white-50 text-center">Danh sách đơn hàng</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Add Product Modal -->
+<div class="modal fade" id="addProductModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title"><i class="fas fa-plus-circle me-2 text-primary"></i>Thêm file mới</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="addProductForm">
+                    <div class="mb-3">
+                        <label class="form-label">Tên file</label>
+                        <input type="text" class="form-control" id="productName" placeholder="VD: AIM Filza v3.2.1" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Loại</label>
+                        <select class="form-select" id="productType" required>
+                            <option value="ffth">FFTH - File Text Header</option>
+                            <option value="ffm">FFM - File Media</option>
+                            <option value="dpi">DPI - Cài qua cài đặt</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Giá bán (VNĐ)</label>
+                        <input type="number" class="form-control" id="productPrice" placeholder="50000" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Mô tả</label>
+                        <textarea class="form-control" id="productDesc" rows="3" placeholder="Mô tả chi tiết về file..."></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Upload file <span class="text-white-50 small">(Tất cả các loại đều có thể upload file)</span></label>
+                        <div class="file-upload-area" id="fileUploadArea" onclick="document.getElementById('fileInput').click()">
+                            <i class="fas fa-cloud-upload-alt fa-3x text-primary mb-3"></i>
+                            <p class="text-white-50">Click hoặc kéo thả file vào đây</p>
+                            <p class="text-white-50 small" id="fileNameDisplay">Chưa có file nào được chọn</p>
+                            <input type="file" id="fileInput" style="display:none" onchange="handleFileSelect(event)">
+                        </div>
+                        <div id="fileInfoDisplay" class="file-info-display">
+                            <div class="d-flex align-items-center gap-3">
+                                <i class="fas fa-file fa-2x text-primary"></i>
+                                <div>
+                                    <p class="mb-0 fw-bold" id="fileInfoName">file.zip</p>
+                                    <p class="mb-0 text-white-50 small" id="fileInfoSize">0 MB</p>
+                                </div>
+                                <span class="badge bg-success ms-auto" id="fileInfoType">Đã upload</span>
+                            </div>
+                        </div>
+                        <div id="videoPreviewContainer" style="display:none;" class="mt-2">
+                            <video id="videoPreview" controls style="max-width:100%; border-radius:12px;"></video>
+                            <p class="text-white-50 small mt-1" id="videoInfo"></p>
+                        </div>
+                        <div class="text-white-50 small mt-2">
+                            <i class="fas fa-info-circle me-1"></i> 
+                            <span id="fileTypeHint">Hỗ trợ mọi loại file: ZIP, RAR, MP4, PDF, DOC, v.v...</span>
+                        </div>
+                    </div>
+                    <div class="mb-3 dpi-settings" style="display:none;">
+                        <label class="form-label">Cài đặt DPI</label>
+                        <div class="glass p-3">
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="checkbox" id="autoInstall" checked>
+                                <label class="form-check-label" for="autoInstall">Tự động cài đặt</label>
+                            </div>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="checkbox" id="requireVideo">
+                                <label class="form-check-label" for="requireVideo">Yêu cầu xem video hướng dẫn</label>
+                            </div>
+                            <input type="text" class="form-control" id="dpiConfig" placeholder="Cấu hình DPI (JSON)" value='{"type":"dpi","version":"1.0"}'>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-success-glow w-100">Thêm file</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Edit User Modal -->
+<div class="modal fade" id="editUserModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title"><i class="fas fa-user-edit me-2 text-primary"></i>Quản lý người dùng</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body" id="editUserContent">
+                <!-- Dynamic content -->
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Toast Container -->
+<div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 9999;"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+// ============ LOCAL STORAGE ============
+function saveData() {
+    try {
+        const data = {
+            users: users,
+            products: products,
+            orders: orders,
+            transactions: transactions,
+            pendingTransactions: pendingTransactions,
+            nextProductId: nextProductId,
+            nextUserId: nextUserId,
+            nextOrderId: nextOrderId,
+            totalRevenue: totalRevenue,
+            lastUpdated: new Date().toISOString(),
+            version: '1.0'
+        };
+        localStorage.setItem('shopData', JSON.stringify(data));
+        console.log('✅ Dữ liệu đã được lưu');
+        return true;
+    } catch (e) {
+        console.error('❌ Lỗi lưu dữ liệu:', e);
+        return false;
+    }
+}
+
+function loadData() {
+    try {
+        const saved = localStorage.getItem('shopData');
+        if (saved) {
+            const data = JSON.parse(saved);
+            
+            if (data.users && data.users.length > 0) {
+                users = data.users;
+            }
+            if (data.products && data.products.length > 0) {
+                products = data.products;
+            }
+            if (data.orders) {
+                orders = data.orders;
+            }
+            if (data.transactions) {
+                transactions = data.transactions;
+            }
+            if (data.pendingTransactions) {
+                pendingTransactions = data.pendingTransactions;
+            }
+            if (data.nextProductId) {
+                nextProductId = data.nextProductId;
+            }
+            if (data.nextUserId) {
+                nextUserId = data.nextUserId;
+            }
+            if (data.nextOrderId) {
+                nextOrderId = data.nextOrderId;
+            }
+            if (data.totalRevenue !== undefined) {
+                totalRevenue = data.totalRevenue;
+            }
+            
+            console.log('✅ Đã tải dữ liệu từ localStorage');
+            return true;
+        }
+        return false;
+    } catch (e) {
+        console.error('❌ Lỗi tải dữ liệu:', e);
+        return false;
+    }
+}
+
+// ============ SESSION MANAGEMENT ============
+function saveSession(user) {
+    try {
+        // Lưu session user (không lưu mật khẩu)
+        const sessionData = {
+            id: user.id,
+            username: user.username,
+            email: user.email,
+            balance: user.balance,
+            role: user.role,
+            status: user.status
+        };
+        localStorage.setItem('userSession', JSON.stringify(sessionData));
+        console.log('✅ Session đã được lưu');
+        return true;
+    } catch (e) {
+        console.error('❌ Lỗi lưu session:', e);
+        return false;
+    }
+}
+
+function loadSession() {
+    try {
+        const saved = localStorage.getItem('userSession');
+        if (saved) {
+            const sessionData = JSON.parse(saved);
+            // Tìm user đầy đủ từ users array
+            const user = users.find(u => u.id === sessionData.id && u.status === 'active');
+            if (user && user.status !== 'banned') {
+                console.log('✅ Đã tải session cho user:', user.username);
+                return user;
+            } else {
+                // Nếu user bị banned hoặc không tồn tại, xóa session
+                localStorage.removeItem('userSession');
+                return null;
+            }
+        }
+        return null;
+    } catch (e) {
+        console.error('❌ Lỗi tải session:', e);
+        return null;
+    }
+}
+
+function clearSession() {
+    localStorage.removeItem('userSession');
+    console.log('✅ Đã xóa session');
+}
+
+// ============ DATA ============
+let users = [
+    { id: 1, username: 'nickdz', password: '123456', email: 'admin@shop.com', balance: 999999999, role: 'admin', status: 'active' }
+];
+
+let products = [
+    { 
+        id: 1, 
+        name: 'AIM Filza v3.2.1', 
+        type: 'ffth',
+        price: 50000, 
+        desc: 'Hỗ trợ iOS 16-17, ổn định, bảo mật cao',
+        fileData: null,
+        fileName: 'filza-v3.2.1.zip',
+        fileSize: '2.4 MB',
+        fileType: 'application/zip',
+        icon: 'fa-file-code',
+        isDPI: false
+    },
+    { 
+        id: 2, 
+        name: 'AIM Filza Pro v4.0', 
+        type: 'ffm',
+        price: 80000, 
+        desc: 'Tính năng nâng cao, speed cao, hỗ trợ đa nền tảng',
+        fileData: null,
+        fileName: 'filza-pro-v4.0.zip',
+        fileSize: '3.8 MB',
+        fileType: 'application/zip',
+        icon: 'fa-file-video',
+        isDPI: false
+    },
+    { 
+        id: 3, 
+        name: 'Cài đặt DPI iOS 17', 
+        type: 'dpi',
+        price: 120000, 
+        desc: 'Cài đặt DPI qua cài đặt iPhone - Có video hướng dẫn chi tiết',
+        fileData: null,
+        fileName: 'huong_dan_cai_dpi.mp4',
+        fileSize: '15.2 MB',
+        fileType: 'video/mp4',
+        icon: 'fa-cog',
+        isDPI: true,
+        dpiConfig: '{"type":"dpi","version":"1.0","autoInstall":true}'
+    }
+];
+
+let orders = [];
+let transactions = [];
+let pendingTransactions = [];
+let currentUser = null;
+let nextProductId = 4;
+let nextUserId = 2;
+let nextOrderId = 1;
+let totalRevenue = 0;
+let cardErrorCount = {};
+let currentFilter = 'all';
+let uploadedFileData = null;
+let uploadedFileName = '';
+let uploadedFileType = '';
+let pendingProduct = null;
+let dataLoaded = false;
+
+// ============ SNOW EFFECT ============
+function createSnow() {
+    const container = document.getElementById('snowContainer');
+    const snowflakes = ['❄', '❅', '❆', '✦'];
+    
+    for (let i = 0; i < 50; i++) {
+        const snow = document.createElement('div');
+        snow.className = 'snowflake';
+        snow.textContent = snowflakes[Math.floor(Math.random() * snowflakes.length)];
+        snow.style.left = Math.random() * 100 + '%';
+        snow.style.fontSize = (Math.random() * 20 + 10) + 'px';
+        snow.style.animationDuration = (Math.random() * 10 + 10) + 's';
+        snow.style.animationDelay = (Math.random() * 10) + 's';
+        snow.style.opacity = Math.random() * 0.6 + 0.2;
+        container.appendChild(snow);
+    }
+}
+createSnow();
+
+// ============ OPEN LOGIN MODAL ============
+function openLoginModal() {
+    document.getElementById('loginOverlay').classList.remove('show');
+    const modal = new bootstrap.Modal(document.getElementById('loginModal'));
+    modal.show();
+}
+
+// ============ CHECK LOGIN ============
+function checkLoginRequired() {
+    const overlay = document.getElementById('loginOverlay');
+    const mainContent = document.getElementById('mainContent');
+    
+    if (!currentUser) {
+        overlay.classList.add('show');
+        mainContent.style.opacity = '0.3';
+        mainContent.style.pointerEvents = 'none';
+        document.getElementById('loginBtn').style.display = 'none';
+        document.getElementById('logoutBtn').style.display = 'none';
+        document.getElementById('userMenu').style.display = 'none';
+        document.getElementById('ordersNav').style.display = 'none';
+        document.getElementById('adminMenu').style.display = 'none';
+    } else {
+        overlay.classList.remove('show');
+        mainContent.style.opacity = '1';
+        mainContent.style.pointerEvents = 'auto';
+        document.getElementById('loginBtn').style.display = 'none';
+        document.getElementById('logoutBtn').style.display = 'block';
+        document.getElementById('userMenu').style.display = 'block';
+        document.getElementById('ordersNav').style.display = 'block';
+        if (currentUser.role === 'admin') {
+            document.getElementById('adminMenu').style.display = 'block';
+        }
+        document.getElementById('userBalance').textContent = currentUser.balance.toLocaleString() + 'đ';
+    }
+}
+
+// ============ TOAST ============
+function showToast(message, type = 'success') {
+    const container = document.querySelector('.toast-container');
+    const colors = {
+        success: 'bg-success',
+        error: 'bg-danger',
+        warning: 'bg-warning',
+        info: 'bg-info'
+    };
+    const icons = {
+        success: 'fa-check-circle',
+        error: 'fa-times-circle',
+        warning: 'fa-exclamation-circle',
+        info: 'fa-info-circle'
+    };
+    
+    const toast = document.createElement('div');
+    toast.className = `toast align-items-center text-white ${colors[type]} border-0 mb-2`;
+    toast.setAttribute('role', 'alert');
+    toast.innerHTML = `
+        <div class="d-flex">
+            <div class="toast-body">
+                <i class="fas ${icons[type]} me-2"></i>${message}
+            </div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+        </div>
+    `;
+    container.appendChild(toast);
+    const bsToast = new bootstrap.Toast(toast, { delay: 3000 });
+    bsToast.show();
+    setTimeout(() => toast.remove(), 3000);
+}
+
+// ============ COPY BANK CONTENT ============
+function copyBankContent() {
+    const content = document.getElementById('bankContent').textContent.trim();
+    navigator.clipboard.writeText(content).then(() => {
+        showToast('✅ Đã sao chép nội dung chuyển khoản!');
+    }).catch(() => {
+        const textArea = document.createElement('textarea');
+        textArea.value = content;
+        document.body.appendChild(textArea);
+        textArea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textArea);
+        showToast('✅ Đã sao chép nội dung chuyển khoản!');
+    });
+}
+
+// ============ FILE UPLOAD ============
+function handleFileSelect(event) {
+    const file = event.target.files[0];
+    if (file) {
+        uploadedFileName = file.name;
+        uploadedFileData = file;
+        uploadedFileType = file.type;
+        
+        document.getElementById('fileNameDisplay').textContent = `📎 ${file.name} (${(file.size / 1024 / 1024).toFixed(2)} MB)`;
+        document.getElementById('fileNameDisplay').style.color = '#00b894';
+        
+        const fileInfo = document.getElementById('fileInfoDisplay');
+        fileInfo.classList.add('show');
+        document.getElementById('fileInfoName').textContent = file.name;
+        document.getElementById('fileInfoSize').textContent = (file.size / 1024 / 1024).toFixed(2) + ' MB';
+        document.getElementById('fileInfoType').textContent = file.type || 'Không xác định';
+        
+        const videoContainer = document.getElementById('videoPreviewContainer');
+        const videoPreview = document.getElementById('videoPreview');
+        const videoInfo = document.getElementById('videoInfo');
+        const uploadArea = document.getElementById('fileUploadArea');
+        
+        if (file.type.startsWith('video/')) {
+            videoContainer.style.display = 'block';
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                videoPreview.src = e.target.result;
+                videoPreview.load();
+                videoInfo.textContent = `🎬 Video: ${file.name} | ${(file.size / 1024 / 1024).toFixed(2)} MB | ${file.type}`;
+            };
+            reader.readAsDataURL(file);
+            uploadArea.classList.add('video-area');
+            uploadArea.classList.remove('file-area');
+            document.getElementById('fileTypeHint').textContent = '✅ Đã chọn video';
+        } else {
+            videoContainer.style.display = 'none';
+            uploadArea.classList.add('file-area');
+            uploadArea.classList.remove('video-area');
+            document.getElementById('fileTypeHint').textContent = `✅ Đã chọn file: ${file.name}`;
+        }
+        
+        showToast(`Đã chọn file: ${file.name}`);
+    }
+}
+
+// Drag and drop
+const uploadArea = document.getElementById('fileUploadArea');
+uploadArea.addEventListener('dragover', function(e) {
+    e.preventDefault();
+    this.classList.add('dragover');
+});
+
+uploadArea.addEventListener('dragleave', function(e) {
+    e.preventDefault();
+    this.classList.remove('dragover');
+});
+
+uploadArea.addEventListener('drop', function(e) {
+    e.preventDefault();
+    this.classList.remove('dragover');
+    const file = e.dataTransfer.files[0];
+    if (file) {
+        uploadedFileName = file.name;
+        uploadedFileData = file;
+        uploadedFileType = file.type;
+        
+        document.getElementById('fileNameDisplay').textContent = `📎 ${file.name} (${(file.size / 1024 / 1024).toFixed(2)} MB)`;
+        document.getElementById('fileNameDisplay').style.color = '#00b894';
+        
+        const fileInfo = document.getElementById('fileInfoDisplay');
+        fileInfo.classList.add('show');
+        document.getElementById('fileInfoName').textContent = file.name;
+        document.getElementById('fileInfoSize').textContent = (file.size / 1024 / 1024).toFixed(2) + ' MB';
+        document.getElementById('fileInfoType').textContent = file.type || 'Không xác định';
+        
+        const videoContainer = document.getElementById('videoPreviewContainer');
+        const videoPreview = document.getElementById('videoPreview');
+        const videoInfo = document.getElementById('videoInfo');
+        const uploadArea = document.getElementById('fileUploadArea');
+        
+        if (file.type.startsWith('video/')) {
+            videoContainer.style.display = 'block';
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                videoPreview.src = e.target.result;
+                videoPreview.load();
+                videoInfo.textContent = `🎬 Video: ${file.name} | ${(file.size / 1024 / 1024).toFixed(2)} MB | ${file.type}`;
+            };
+            reader.readAsDataURL(file);
+            uploadArea.classList.add('video-area');
+            uploadArea.classList.remove('file-area');
+            document.getElementById('fileTypeHint').textContent = '✅ Đã chọn video';
+        } else {
+            videoContainer.style.display = 'none';
+            uploadArea.classList.add('file-area');
+            uploadArea.classList.remove('video-area');
+            document.getElementById('fileTypeHint').textContent = `✅ Đã chọn file: ${file.name}`;
+        }
+        
+        showToast(`Đã chọn file: ${file.name}`);
+    }
+});
+
+// ============ PRODUCT TYPE CHANGE ============
+document.getElementById('productType').addEventListener('change', function() {
+    const type = this.value;
+    const dpiSettings = document.querySelector('.dpi-settings');
+    const fileTypeHint = document.getElementById('fileTypeHint');
+    const uploadArea = document.getElementById('fileUploadArea');
+    
+    if (type === 'dpi') {
+        dpiSettings.style.display = 'block';
+        fileTypeHint.textContent = '📹 Upload video hướng dẫn cài đặt DPI (MP4, MOV, AVI, MKV) hoặc file cài đặt';
+        document.getElementById('fileInput').accept = '*/*';
+    } else if (type === 'ffth') {
+        dpiSettings.style.display = 'none';
+        fileTypeHint.textContent = '📄 Upload file FFTH (ZIP, RAR, 7Z, v.v...)';
+        document.getElementById('fileInput').accept = '*/*';
+    } else if (type === 'ffm') {
+        dpiSettings.style.display = 'none';
+        fileTypeHint.textContent = '🎬 Upload file FFM (Video, Audio, ZIP, v.v...)';
+        document.getElementById('fileInput').accept = '*/*';
+    }
+    
+    document.getElementById('fileInput').value = '';
+    uploadedFileData = null;
+    uploadedFileName = '';
+    uploadedFileType = '';
+    document.getElementById('fileNameDisplay').textContent = 'Chưa có file nào được chọn';
+    document.getElementById('fileNameDisplay').style.color = 'rgba(255,255,255,0.5)';
+    document.getElementById('videoPreviewContainer').style.display = 'none';
+    document.getElementById('fileInfoDisplay').classList.remove('show');
+    uploadArea.classList.remove('video-area', 'file-area');
+});
+
+// ============ FILTER ============
+function filterProducts(type) {
+    currentFilter = type;
+    renderProducts();
+}
+
+// ============ AUTH ============
+document.getElementById('loginForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const username = document.getElementById('loginUsername').value;
+    const password = document.getElementById('loginPassword').value;
+    
+    const user = users.find(u => (u.username === username || u.email === username) && u.password === password);
+    if (user) {
+        if (user.status === 'banned') {
+            showToast('Tài khoản của bạn đã bị khóa! Vui lòng liên hệ admin.', 'error');
+            return;
+        }
+        currentUser = user;
+        // Lưu session
+        saveSession(user);
+        updateUI();
+        bootstrap.Modal.getInstance(document.getElementById('loginModal')).hide();
+        showToast('✅ Đăng nhập thành công!');
+        document.getElementById('loginForm').reset();
+        checkLoginRequired();
+    } else {
+        showToast('❌ Sai tên đăng nhập hoặc mật khẩu!', 'error');
+    }
+});
+
+document.getElementById('registerForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const email = document.getElementById('regEmail').value;
+    const username = document.getElementById('regUsername').value;
+    const password = document.getElementById('regPassword').value;
+    
+    if (users.find(u => u.email === email)) {
+        showToast('Email đã được đăng ký!', 'error');
+        return;
+    }
+    if (users.find(u => u.username === username)) {
+        showToast('Tên đăng nhập đã tồn tại!', 'error');
+        return;
+    }
+    
+    users.push({
+        id: nextUserId++,
+        username: username,
+        password: password,
+        email: email,
+        balance: 0,
+        role: 'user',
+        status: 'active'
+    });
+    saveData();
+    showToast('✅ Đăng ký thành công! Vui lòng đăng nhập.');
+    document.querySelector('[data-bs-toggle="tab"][href="#loginTab"]').click();
+    document.getElementById('registerForm').reset();
+});
+
+function googleLogin() {
+    showToast('✅ Đăng nhập Google thành công!', 'info');
+    const googleUser = {
+        id: nextUserId++,
+        username: 'google_' + Date.now(),
+        password: 'google_auth',
+        email: 'user' + Date.now() + '@gmail.com',
+        balance: 0,
+        role: 'user',
+        status: 'active'
+    };
+    users.push(googleUser);
+    saveData();
+    currentUser = googleUser;
+    saveSession(googleUser);
+    updateUI();
+    bootstrap.Modal.getInstance(document.getElementById('loginModal')).hide();
+    checkLoginRequired();
+}
+
+function facebookLogin() {
+    showToast('✅ Đăng nhập Facebook thành công!', 'info');
+    const fbUser = {
+        id: nextUserId++,
+        username: 'fb_' + Date.now(),
+        password: 'fb_auth',
+        email: 'fb' + Date.now() + '@facebook.com',
+        balance: 0,
+        role: 'user',
+        status: 'active'
+    };
+    users.push(fbUser);
+    saveData();
+    currentUser = fbUser;
+    saveSession(fbUser);
+    updateUI();
+    bootstrap.Modal.getInstance(document.getElementById('loginModal')).hide();
+    checkLoginRequired();
+}
+
+function logout() {
+    currentUser = null;
+    clearSession();
+    updateUI();
+    checkLoginRequired();
+    showToast('Đã đăng xuất!');
+}
+
+// ============ UI UPDATE ============
+function updateUI() {
+    if (currentUser) {
+        document.getElementById('loginBtn').style.display = 'none';
+        document.getElementById('logoutBtn').style.display = 'block';
+        document.getElementById('userMenu').style.display = 'block';
+        document.getElementById('ordersNav').style.display = 'block';
+        document.getElementById('userBalance').textContent = currentUser.balance.toLocaleString() + 'đ';
+        
+        if (currentUser.role === 'admin') {
+            document.getElementById('adminMenu').style.display = 'block';
+        } else {
+            document.getElementById('adminMenu').style.display = 'none';
+        }
+    } else {
+        document.getElementById('loginBtn').style.display = 'none';
+        document.getElementById('logoutBtn').style.display = 'none';
+        document.getElementById('userMenu').style.display = 'none';
+        document.getElementById('ordersNav').style.display = 'none';
+        document.getElementById('adminMenu').style.display = 'none';
+    }
+    renderProducts();
+    checkLoginRequired();
+}
+
+// ============ PRODUCTS ============
+function renderProducts() {
+    const container = document.getElementById('productsContainer');
+    let filtered = products;
+    
+    if (currentFilter !== 'all') {
+        filtered = products.filter(p => p.type === currentFilter);
+    }
+    
+    if (filtered.length === 0) {
+        container.innerHTML = `
+            <div class="col-12 text-center py-5">
+                <i class="fas fa-box-open fa-3x text-white-50 mb-3"></i>
+                <p class="text-white-50">Không có file nào phù hợp</p>
+            </div>
+        `;
+        return;
+    }
+    
+    container.innerHTML = filtered.map((p, index) => {
+        const isBought = currentUser ? orders.some(o => o.userId === currentUser.id && o.productId === p.id && o.status === 'completed') : false;
+        
+        let installInfo = '';
+        if (p.type === 'dpi') {
+            installInfo = `
+                <div class="dpi-install-info mt-2">
+                    <div class="step">
+                        <i class="fas fa-check-circle"></i>
+                        <span class="text-white-50">Cài đặt qua: Cài đặt → Chung → VPN & Quản lý thiết bị</span>
+                    </div>
+                    <div class="step">
+                        <i class="fas fa-video"></i>
+                        <span class="text-white-50">Có video hướng dẫn chi tiết</span>
+                    </div>
+                </div>
+            `;
+        }
+        
+        return `
+        <div class="col-lg-4 col-md-6 fade-in-up delay-${(index % 4) + 1}">
+            <div class="product-card">
+                <div class="badge-status ${isBought ? 'bought' : ''}">
+                    ${isBought ? '✅ Đã mua' : '🟢 Còn hàng'}
+                </div>
+                <div class="icon-wrapper">
+                    <i class="fas ${p.icon || 'fa-file'}"></i>
+                </div>
+                <h5 class="fw-bold mb-2">${p.name}</h5>
+                <div class="mb-2">
+                    <span class="file-type-badge ${p.type}">${p.type.toUpperCase()}</span>
+                    ${p.fileName ? `<span class="text-white-50 small ms-2"><i class="fas fa-paperclip me-1"></i>${p.fileName}</span>` : ''}
+                    ${p.type === 'dpi' ? `<span class="badge bg-success ms-1"><i class="fas fa-cog me-1"></i>Cài đặt</span>` : ''}
+                    ${p.fileType && p.fileType.startsWith('video/') ? `<span class="badge bg-danger ms-1"><i class="fas fa-video me-1"></i>Video</span>` : ''}
+                    ${p.fileData ? `<span class="badge bg-info ms-1"><i class="fas fa-check-circle me-1"></i>Có file</span>` : ''}
+                </div>
+                <p class="text-white-50 small mb-3">${p.desc || 'File AIM Filza chất lượng cao'}</p>
+                ${installInfo}
+                <div class="d-flex justify-content-between align-items-center mt-3">
+                    <span class="price-tag">${p.price.toLocaleString()}đ</span>
+                    ${isBought ? `
+                        <button class="btn-bought" disabled>
+                            <i class="fas fa-check me-1"></i>Đã hoàn thành
+                        </button>
+                    ` : `
+                        <button class="btn btn-primary-glow btn-sm" onclick="openConfirmModal(${p.id})">
+                            <i class="fas fa-shopping-cart me-1"></i>Mua
+                        </button>
+                    `}
+                </div>
+            </div>
+        </div>
+    `}).join('');
+}
+
+// ============ CONFIRM MODAL ============
+let confirmProductId = null;
+
+function openConfirmModal(productId) {
+    if (!currentUser) {
+        showToast('Vui lòng đăng nhập để mua file!', 'warning');
+        openLoginModal();
+        return;
+    }
+    
+    if (currentUser.status === 'banned') {
+        showToast('Tài khoản của bạn đã bị khóa!', 'error');
+        return;
+    }
+    
+    const product = products.find(p => p.id === productId);
+    if (!product) return;
+    
+    if (currentUser.balance < product.price) {
+        showToast('Số dư không đủ! Vui lòng nạp thêm.', 'error');
+        return;
+    }
+    
+    confirmProductId = productId;
+    
+    document.getElementById('confirmModalBody').innerHTML = `
+        <div class="text-center">
+            <i class="fas fa-shopping-cart fa-3x text-primary mb-3"></i>
+            <h5 class="fw-bold">${product.name}</h5>
+            <p class="text-white-50">Bạn có chắc chắn muốn mua file này?</p>
+            <div class="glass p-3 mt-3">
+                <div class="d-flex justify-content-between">
+                    <span class="text-white-50">Giá:</span>
+                    <span class="fw-bold text-success">${product.price.toLocaleString()}đ</span>
+                </div>
+                <div class="d-flex justify-content-between mt-2">
+                    <span class="text-white-50">Số dư hiện tại:</span>
+                    <span class="fw-bold">${currentUser.balance.toLocaleString()}đ</span>
+                </div>
+                <div class="d-flex justify-content-between mt-2">
+                    <span class="text-white-50">Số dư sau khi mua:</span>
+                    <span class="fw-bold ${(currentUser.balance - product.price) >= 0 ? 'text-success' : 'text-danger'}">
+                        ${(currentUser.balance - product.price).toLocaleString()}đ
+                    </span>
+                </div>
+                ${product.fileData ? `
+                    <div class="mt-2">
+                        <span class="badge bg-info"><i class="fas fa-file me-1"></i>Có file đính kèm</span>
+                    </div>
+                ` : ''}
+            </div>
+        </div>
+    `;
+    
+    const modal = new bootstrap.Modal(document.getElementById('confirmModal'));
+    modal.show();
+}
+
+function confirmPurchase() {
+    if (confirmProductId === null) return;
+    
+    const product = products.find(p => p.id === confirmProductId);
+    if (!product) return;
+    
+    currentUser.balance -= product.price;
+    totalRevenue += product.price;
+    
+    const order = {
+        id: nextOrderId++,
+        userId: currentUser.id,
+        username: currentUser.username,
+        productId: product.id,
+        productName: product.name,
+        productType: product.type,
+        price: product.price,
+        status: 'completed',
+        createdAt: new Date().toLocaleString()
+    };
+    orders.push(order);
+    
+    bootstrap.Modal.getInstance(document.getElementById('confirmModal')).hide();
+    confirmProductId = null;
+    
+    showSuccessModal(order, product);
+    
+    saveData();
+    saveSession(currentUser); // Cập nhật session
+    updateUI();
+    updateAdminPanel();
+}
+
+function showSuccessModal(order, product) {
+    const typeLabels = {
+        ffth: 'FFTH - File Text Header',
+        ffm: 'FFM - File Media',
+        dpi: 'DPI - Cài qua cài đặt'
+    };
+    
+    let extraInfo = '';
+    if (product.type === 'dpi') {
+        extraInfo = `
+            <div class="dpi-install-info mt-2 text-start">
+                <div class="step">
+                    <i class="fas fa-check-circle"></i>
+                    <span class="text-white-50">Cài đặt qua: Cài đặt → Chung → VPN & Quản lý thiết bị</span>
+                </div>
+                <div class="step">
+                    <i class="fas fa-video"></i>
+                    <span class="text-white-50">Video hướng dẫn sẽ được tải xuống</span>
+                </div>
+            </div>
+        `;
+    }
+    
+    document.getElementById('successOrderInfo').innerHTML = `
+        <div class="order-info">
+            <div class="row">
+                <div class="col-6 text-start">
+                    <div class="label">File</div>
+                    <div class="value">${product.name}</div>
+                </div>
+                <div class="col-6 text-end">
+                    <div class="label">Giá</div>
+                    <div class="value text-success">${product.price.toLocaleString()}đ</div>
+                </div>
+                <div class="col-12 text-start mt-2">
+                    <div class="label">Loại</div>
+                    <div class="value">${typeLabels[product.type] || product.type}</div>
+                </div>
+                <div class="col-12 text-start mt-2">
+                    <div class="label">Mã đơn hàng</div>
+                    <div class="value">#${String(order.id).padStart(4, '0')}</div>
+                </div>
+                ${product.fileData ? `
+                    <div class="col-12 text-start mt-2">
+                        <div class="label">File đính kèm</div>
+                        <div class="value"><i class="fas fa-file me-1"></i>${product.fileName || 'file'}</div>
+                    </div>
+                ` : ''}
+            </div>
+        </div>
+        ${extraInfo}
+    `;
+    
+    const modal = new bootstrap.Modal(document.getElementById('successModal'));
+    modal.show();
+    
+    setTimeout(() => {
+        if (product.fileData) {
+            const blob = new Blob([product.fileData], { type: product.fileType || 'application/octet-stream' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = product.fileName || 'file.zip';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast(`✅ Đã tải file: ${product.fileName || 'file'}`);
+        } else {
+            showToast('ℹ️ File này không có file đính kèm', 'info');
+        }
+    }, 1500);
+}
+
+// ============ ORDERS ============
+document.getElementById('navOrders').addEventListener('click', function(e) {
+    e.preventDefault();
+    if (!currentUser) {
+        showToast('Vui lòng đăng nhập để xem đơn hàng!', 'warning');
+        openLoginModal();
+        return;
+    }
+    
+    const userOrders = orders.filter(o => o.userId === currentUser.id);
+    
+    if (userOrders.length === 0) {
+        document.getElementById('ordersList').innerHTML = `
+            <div class="text-center py-5">
+                <i class="fas fa-box-open fa-3x text-white-50 mb-3"></i>
+                <p class="text-white-50">Bạn chưa có đơn hàng nào</p>
+            </div>
+        `;
+    } else {
+        document.getElementById('ordersList').innerHTML = userOrders.map(o => `
+            <div class="glass p-3 mb-3">
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+                    <div>
+                        <strong class="text-white">${o.productName}</strong>
+                        <span class="file-type-badge ${o.productType}">${o.productType.toUpperCase()}</span>
+                        <br>
+                        <span class="text-white-50 small">Mã đơn: #${String(o.id).padStart(4, '0')}</span>
+                        <span class="text-white-50 small ms-2">${o.createdAt}</span>
+                    </div>
+                    <div class="text-end">
+                        <span class="text-success fw-bold">${o.price.toLocaleString()}đ</span>
+                        <br>
+                        <span class="badge bg-success">✅ Hoàn thành</span>
+                    </div>
+                </div>
+            </div>
+        `).join('');
+    }
+    
+    const modal = new bootstrap.Modal(document.getElementById('ordersModal'));
+    modal.show();
+});
+
+// ============ DEPOSIT ============
+function bankTransfer() {
+    if (!currentUser) {
+        showToast('Vui lòng đăng nhập!', 'warning');
+        openLoginModal();
+        return;
+    }
+    
+    const amount = parseInt(document.getElementById('bankAmount').value);
+    if (!amount || amount < 10000) {
+        showToast('Số tiền phải từ 10.000đ!', 'error');
+        return;
+    }
+    
+    const content = document.getElementById('bankContent').textContent.trim();
+    
+    const transaction = {
+        id: Date.now(),
+        userId: currentUser.id,
+        username: currentUser.username,
+        type: 'bank',
+        amount: amount,
+        content: content,
+        status: 'pending',
+        timestamp: new Date().toLocaleString()
+    };
+    
+    pendingTransactions.push(transaction);
+    transactions.push(transaction);
+    saveData();
+    showToast(`✅ Đã gửi yêu cầu nạp ${amount.toLocaleString()}đ! Chờ admin duyệt.`);
+    document.getElementById('bankAmount').value = '';
+    updateAdminPanel();
+}
+
+function cardDeposit() {
+    if (!currentUser) {
+        showToast('Vui lòng đăng nhập!', 'warning');
+        openLoginModal();
+        return;
+    }
+    
+    const code = document.getElementById('cardCode').value;
+    const serial = document.getElementById('cardSerial').value;
+    const amount = parseInt(document.getElementById('cardAmount').value);
+    
+    if (!code || !serial || !amount) {
+        showToast('Vui lòng nhập đầy đủ thông tin!', 'error');
+        return;
+    }
+    
+    const userKey = currentUser.id;
+    if (!cardErrorCount[userKey]) cardErrorCount[userKey] = 0;
+    
+    if (code.length < 5 || serial.length < 5) {
+        cardErrorCount[userKey]++;
+        showToast('Mã thẻ hoặc seri không hợp lệ!', 'error');
+        
+        if (cardErrorCount[userKey] >= 3) {
+            const user = users.find(u => u.id === currentUser.id);
+            if (user && user.role !== 'admin') {
+                user.status = 'banned';
+                saveData();
+                clearSession();
+                showToast('Tài khoản đã bị khóa do nhập sai thẻ quá 3 lần!', 'error');
+                updateUI();
+            }
+        }
+        return;
+    }
+    
+    const transaction = {
+        id: Date.now(),
+        userId: currentUser.id,
+        username: currentUser.username,
+        type: 'card',
+        amount: amount,
+        cardCode: code,
+        cardSerial: serial,
+        status: 'pending',
+        timestamp: new Date().toLocaleString()
+    };
+    
+    pendingTransactions.push(transaction);
+    transactions.push(transaction);
+    saveData();
+    showToast(`✅ Đã gửi thẻ cào mệnh giá ${amount.toLocaleString()}đ! Chờ admin duyệt.`);
+    document.getElementById('cardCode').value = '';
+    document.getElementById('cardSerial').value = '';
+    document.getElementById('cardAmount').value = '';
+    updateAdminPanel();
+}
+
+function gameCardDeposit() {
+    if (!currentUser) {
+        showToast('Vui lòng đăng nhập!', 'warning');
+        openLoginModal();
+        return;
+    }
+    
+    const code = document.getElementById('gameCardCode').value;
+    const serial = document.getElementById('gameCardSerial').value;
+    const amount = parseInt(document.getElementById('gameCardAmount').value);
+    
+    if (!code || !serial || !amount) {
+        showToast('Vui lòng nhập đầy đủ thông tin!', 'error');
+        return;
+    }
+    
+    const gameType = document.getElementById('gameCardType').value;
+    if (!gameType) {
+        showToast('Vui lòng chọn loại thẻ game!', 'error');
+        return;
+    }
+    
+    const transaction = {
+        id: Date.now(),
+        userId: currentUser.id,
+        username: currentUser.username,
+        type: 'gamecard',
+        amount: amount,
+        cardCode: code,
+        cardSerial: serial,
+        gameType: gameType,
+        status: 'pending',
+        timestamp: new Date().toLocaleString()
+    };
+    
+    pendingTransactions.push(transaction);
+    transactions.push(transaction);
+    saveData();
+    
+    const gameName = gameType === 'garena' ? 'Garena' : 'Zing';
+    showToast(`✅ Đã gửi thẻ ${gameName} mệnh giá ${amount.toLocaleString()}đ! Chờ admin duyệt.`);
+    
+    document.getElementById('gameCardCode').value = '';
+    document.getElementById('gameCardSerial').value = '';
+    document.getElementById('gameCardAmount').value = '';
+    updateAdminPanel();
+}
+
+// ============ ADMIN ============
+function approveTransaction(transactionId) {
+    const transaction = transactions.find(t => t.id === transactionId);
+    if (!transaction || transaction.status === 'approved') return;
+    
+    transaction.status = 'approved';
+    
+    const pendingIndex = pendingTransactions.findIndex(t => t.id === transactionId);
+    if (pendingIndex !== -1) {
+        pendingTransactions.splice(pendingIndex, 1);
+    }
+    
+    const user = users.find(u => u.id === transaction.userId);
+    if (user) {
+        let amount = transaction.amount;
+        let discount = 0;
+        let typeName = '';
+        
+        if (transaction.type === 'card') {
+            discount = 20;
+            amount = Math.floor(amount * 0.8);
+            typeName = 'Thẻ cào';
+        } else if (transaction.type === 'gamecard') {
+            discount = 15;
+            amount = Math.floor(amount * 0.85);
+            typeName = 'Thẻ game ' + (transaction.gameType === 'garena' ? 'Garena' : 'Zing');
+        } else if (transaction.type === 'bank') {
+            typeName = 'Chuyển khoản ngân hàng';
+        }
+        
+        if (discount > 0) {
+            showToast(`✅ Duyệt ${typeName} thành công! Chiết khấu ${discount}%, nhận ${amount.toLocaleString()}đ`);
+        } else {
+            showToast(`✅ Duyệt ${typeName} thành công! +${amount.toLocaleString()}đ`);
+        }
+        user.balance += amount;
+        saveData();
+        // Nếu user đang đăng nhập, cập nhật session
+        if (currentUser && currentUser.id === user.id) {
+            saveSession(user);
+            updateUI();
+        }
+    }
+    
+    updateAdminPanel();
+}
+
+function rejectTransaction(transactionId) {
+    const transaction = transactions.find(t => t.id === transactionId);
+    if (transaction) {
+        transaction.status = 'rejected';
+        const pendingIndex = pendingTransactions.findIndex(t => t.id === transactionId);
+        if (pendingIndex !== -1) {
+            pendingTransactions.splice(pendingIndex, 1);
+        }
+        saveData();
+        showToast('❌ Đã từ chối giao dịch!', 'error');
+        updateAdminPanel();
+    }
+}
+
+function showAddProductModal() {
+    if (!currentUser || currentUser.role !== 'admin') {
+        showToast('Bạn không có quyền!', 'error');
+        return;
+    }
+    document.getElementById('addProductForm').reset();
+    uploadedFileData = null;
+    uploadedFileName = '';
+    uploadedFileType = '';
+    document.getElementById('fileNameDisplay').textContent = 'Chưa có file nào được chọn';
+    document.getElementById('fileNameDisplay').style.color = 'rgba(255,255,255,0.5)';
+    document.getElementById('videoPreviewContainer').style.display = 'none';
+    document.getElementById('fileInfoDisplay').classList.remove('show');
+    document.getElementById('fileUploadArea').classList.remove('video-area', 'file-area');
+    document.querySelector('.dpi-settings').style.display = 'none';
+    document.getElementById('fileTypeHint').textContent = 'Hỗ trợ mọi loại file: ZIP, RAR, MP4, PDF, DOC, v.v...';
+    document.getElementById('fileInput').accept = '*/*';
+    const modal = new bootstrap.Modal(document.getElementById('addProductModal'));
+    modal.show();
+}
+
+document.getElementById('addProductForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    if (!currentUser || currentUser.role !== 'admin') {
+        showToast('Bạn không có quyền!', 'error');
+        return;
+    }
+    
+    const name = document.getElementById('productName').value;
+    const type = document.getElementById('productType').value;
+    const price = parseInt(document.getElementById('productPrice').value);
+    const desc = document.getElementById('productDesc').value;
+    
+    if (!name || !price) {
+        showToast('Vui lòng nhập đầy đủ thông tin!', 'error');
+        return;
+    }
+    
+    const typeIcons = {
+        ffth: 'fa-file-code',
+        ffm: 'fa-file-video',
+        dpi: 'fa-cog'
+    };
+    
+    const isDPI = type === 'dpi';
+    let dpiConfig = null;
+    if (isDPI) {
+        try {
+            dpiConfig = JSON.parse(document.getElementById('dpiConfig').value || '{"type":"dpi","version":"1.0"}');
+            dpiConfig.autoInstall = document.getElementById('autoInstall').checked;
+            dpiConfig.requireVideo = document.getElementById('requireVideo').checked;
+        } catch(e) {
+            dpiConfig = { type: 'dpi', version: '1.0', autoInstall: true };
+        }
+    }
+    
+    const newProduct = {
+        id: nextProductId++,
+        name: name,
+        type: type,
+        price: price,
+        desc: desc || (isDPI ? 'Cài đặt DPI qua cài đặt iPhone - Có video hướng dẫn' : 'File AIM Filza chất lượng cao'),
+        fileData: uploadedFileData,
+        fileName: uploadedFileName || null,
+        fileSize: uploadedFileData ? (uploadedFileData.size / 1024 / 1024).toFixed(2) + ' MB' : null,
+        fileType: uploadedFileType || null,
+        icon: typeIcons[type] || 'fa-file',
+        isDPI: isDPI,
+        dpiConfig: dpiConfig
+    };
+    
+    products.push(newProduct);
+    saveData();
+    
+    showToast(`✅ Thêm file "${name}" thành công!`);
+    bootstrap.Modal.getInstance(document.getElementById('addProductModal')).hide();
+    document.getElementById('addProductForm').reset();
+    uploadedFileData = null;
+    uploadedFileName = '';
+    uploadedFileType = '';
+    renderProducts();
+    updateAdminPanel();
+});
+
+function deleteProduct(productId) {
+    if (!currentUser || currentUser.role !== 'admin') {
+        showToast('Bạn không có quyền!', 'error');
+        return;
+    }
+    if (confirm('Bạn có chắc muốn xóa file này?')) {
+        products = products.filter(p => p.id !== productId);
+        saveData();
+        showToast('✅ Đã xóa file!');
+        renderProducts();
+        updateAdminPanel();
+    }
+}
+
+// ============ USER MANAGEMENT ============
+function editUser(userId) {
+    if (!currentUser || currentUser.role !== 'admin') {
+        showToast('Bạn không có quyền!', 'error');
+        return;
+    }
+    const user = users.find(u => u.id === userId);
+    if (!user) return;
+    
+    const modal = new bootstrap.Modal(document.getElementById('editUserModal'));
+    document.getElementById('editUserContent').innerHTML = `
+        <div class="text-center mb-3">
+            <div class="glass p-3">
+                <h5 class="fw-bold">${user.username}</h5>
+                <p class="text-white-50 small">${user.email}</p>
+                <span class="user-status ${user.status === 'active' ? 'active' : 'banned'}">
+                    ${user.status === 'active' ? '🟢 Hoạt động' : '🔴 Đã khóa'}
+                </span>
+            </div>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Số dư hiện tại</label>
+            <div class="input-group">
+                <span class="input-group-text bg-transparent text-white">đ</span>
+                <input type="number" class="form-control" id="editBalance" value="${user.balance}">
+            </div>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Trạng thái</label>
+            <select class="form-select" id="editStatus">
+                <option value="active" ${user.status === 'active' ? 'selected' : ''}>Hoạt động</option>
+                <option value="banned" ${user.status === 'banned' ? 'selected' : ''}>Khóa</option>
+            </select>
+        </div>
+        <div class="d-flex gap-2">
+            <button class="btn btn-success-glow flex-grow-1" onclick="saveUserEdit(${user.id})">
+                <i class="fas fa-save me-1"></i>Lưu thay đổi
+            </button>
+            <button class="btn btn-danger-glow" onclick="banUser(${user.id})">
+                <i class="fas fa-ban me-1"></i>Khóa
+            </button>
+        </div>
+    `;
+    modal.show();
+}
+
+function saveUserEdit(userId) {
+    if (!currentUser || currentUser.role !== 'admin') {
+        showToast('Bạn không có quyền!', 'error');
+        return;
+    }
+    const user = users.find(u => u.id === userId);
+    if (!user) return;
+    
+    const newBalance = parseInt(document.getElementById('editBalance').value);
+    const newStatus = document.getElementById('editStatus').value;
+    
+    if (!isNaN(newBalance)) {
+        user.balance = newBalance;
+    }
+    user.status = newStatus;
+    
+    saveData();
+    // Nếu user đang đăng nhập, cập nhật session
+    if (currentUser && currentUser.id === user.id) {
+        saveSession(user);
+        updateUI();
+    }
+    showToast(`✅ Đã cập nhật thông tin cho ${user.username}!`);
+    bootstrap.Modal.getInstance(document.getElementById('editUserModal')).hide();
+    updateAdminPanel();
+    updateUI();
+}
+
+function banUser(userId) {
+    if (!currentUser || currentUser.role !== 'admin') {
+        showToast('Bạn không có quyền!', 'error');
+        return;
+    }
+    if (confirm('Bạn có chắc muốn khóa tài khoản này?')) {
+        const user = users.find(u => u.id === userId);
+        if (user && user.role !== 'admin') {
+            user.status = 'banned';
+            saveData();
+            // Nếu user đang đăng nhập, đăng xuất họ
+            if (currentUser && currentUser.id === user.id) {
+                clearSession();
+                currentUser = null;
+                updateUI();
+            }
+            showToast(`✅ Đã khóa tài khoản ${user.username}!`);
+            bootstrap.Modal.getInstance(document.getElementById('editUserModal')).hide();
+            updateAdminPanel();
+            updateUI();
+        } else {
+            showToast('Không thể khóa tài khoản admin!', 'error');
+        }
+    }
+}
+
+function unbanUser(userId) {
+    if (!currentUser || currentUser.role !== 'admin') {
+        showToast('Bạn không có quyền!', 'error');
+        return;
+    }
+    if (confirm('Mở khóa tài khoản này?')) {
+        const user = users.find(u => u.id === userId);
+        if (user) {
+            user.status = 'active';
+            saveData();
+            showToast(`✅ Đã mở khóa ${user.username}!`);
+            updateAdminPanel();
+            updateUI();
+        }
+    }
+}
+
+// ============ ADMIN PANEL ============
+function updateAdminPanel() {
+    if (!currentUser || currentUser.role !== 'admin') return;
+    
+    document.getElementById('totalProducts').textContent = products.length;
+    document.getElementById('totalUsers').textContent = users.length;
+    document.getElementById('pendingCount').textContent = pendingTransactions.length;
+    document.getElementById('totalRevenue').textContent = totalRevenue.toLocaleString() + 'đ';
+    document.getElementById('totalOrders').textContent = orders.length;
+    
+    const pendingDiv = document.getElementById('pendingTransactions');
+    if (pendingTransactions.length === 0) {
+        pendingDiv.innerHTML = '<p class="text-white-50 text-center">Không có giao dịch chờ</p>';
+    } else {
+        pendingDiv.innerHTML = pendingTransactions.map(t => {
+            const typeLabels = {
+                bank: '🏦 Chuyển khoản',
+                card: '💳 Thẻ cào',
+                gamecard: '🎮 Thẻ game'
+            };
+            const gameLabels = {
+                garena: 'Garena',
+                zing: 'Zing'
+            };
+            
+            let cardDetails = '';
+            if (t.type === 'card' || t.type === 'gamecard') {
+                cardDetails = `
+                    <div class="card-detail-box">
+                        <div class="row">
+                            <div class="col-6">
+                                <div class="detail-label">Mã thẻ</div>
+                                <div class="detail-value">${t.cardCode || 'Không có'}</div>
+                            </div>
+                            <div class="col-6">
+                                <div class="detail-label">Seri thẻ</div>
+                                <div class="detail-value">${t.cardSerial || 'Không có'}</div>
+                            </div>
+                            ${t.gameType ? `
+                                <div class="col-12 mt-1">
+                                    <div class="detail-label">Loại thẻ</div>
+                                    <div class="detail-value">${gameLabels[t.gameType] || t.gameType}</div>
+                                </div>
+                            ` : ''}
+                        </div>
+                    </div>
+                `;
+            }
+            
+            return `
+                <div class="transaction-card">
+                    <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
+                        <div>
+                            <div class="d-flex align-items-center gap-2 flex-wrap">
+                                <strong class="text-white">${t.username}</strong>
+                                <span class="badge bg-primary">${typeLabels[t.type] || t.type}</span>
+                                ${t.gameType ? `<span class="badge ${t.gameType === 'garena' ? 'bg-danger' : 'bg-info'}">${gameLabels[t.gameType] || t.gameType}</span>` : ''}
+                            </div>
+                            <div class="mt-1">
+                                <span class="text-success fw-bold">${t.amount.toLocaleString()}đ</span>
+                                ${t.content ? `<span class="text-white-50 small ms-2">ND: ${t.content}</span>` : ''}
+                            </div>
+                            <div class="text-white-50 small">${t.timestamp}</div>
+                            ${cardDetails}
+                        </div>
+                        <div class="d-flex gap-2">
+                            <button class="btn btn-success-glow btn-sm" onclick="approveTransaction(${t.id})">
+                                <i class="fas fa-check"></i> Duyệt
+                            </button>
+                            <button class="btn btn-danger-glow btn-sm" onclick="rejectTransaction(${t.id})">
+                                <i class="fas fa-times"></i> Từ chối
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }).join('');
+    }
+    
+    const productMgmt = document.getElementById('productManagement');
+    if (products.length === 0) {
+        productMgmt.innerHTML = '<p class="text-white-50 text-center">Chưa có file nào</p>';
+    } else {
+        productMgmt.innerHTML = products.map(p => {
+            const typeLabels = {
+                ffth: 'FFTH',
+                ffm: 'FFM',
+                dpi: 'DPI'
+            };
+            return `
+                <div class="glass p-3 mb-3">
+                    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+                        <div>
+                            <strong class="text-white">${p.name}</strong>
+                            <span class="file-type-badge ${p.type}">${typeLabels[p.type] || p.type.toUpperCase()}</span>
+                            <span class="text-success ms-2">${p.price.toLocaleString()}đ</span>
+                            <br>
+                            <span class="text-white-50 small">${p.desc || ''}</span>
+                            ${p.fileName ? `<br><span class="text-white-50 small"><i class="fas fa-paperclip me-1"></i>${p.fileName}</span>` : ''}
+                            ${p.fileType && p.fileType.startsWith('video/') ? `<span class="badge bg-danger ms-1"><i class="fas fa-video me-1"></i>Video</span>` : ''}
+                            ${p.isDPI ? `<span class="badge bg-success ms-1"><i class="fas fa-cog me-1"></i>DPI</span>` : ''}
+                            ${p.fileData ? `<span class="badge bg-info ms-1"><i class="fas fa-file me-1"></i>Có file</span>` : ''}
+                        </div>
+                        <button class="btn btn-danger-glow btn-sm" onclick="deleteProduct(${p.id})">
+                            <i class="fas fa-trash"></i> Xóa
+                        </button>
+                    </div>
+                </div>
+            `;
+        }).join('');
+    }
+    
+    const userMgmt = document.getElementById('userManagement');
+    userMgmt.innerHTML = users.map(u => `
+        <div class="glass p-3 mb-2">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+                <div>
+                    <strong class="text-white">${u.username}</strong>
+                    <span class="badge ${u.role === 'admin' ? 'bg-danger' : 'bg-primary'} ms-2">${u.role}</span>
+                    <span class="user-status ${u.status === 'active' ? 'active' : 'banned'} ms-2">
+                        ${u.status === 'active' ? '🟢' : '🔴'}
+                    </span>
+                    <br>
+                    <span class="text-white-50 small">${u.email}</span>
+                </div>
+                <div class="d-flex align-items-center gap-2">
+                    <span class="text-success fw-bold">${u.balance.toLocaleString()}đ</span>
+                    <button class="btn btn-primary-glow btn-sm" onclick="editUser(${u.id})">
+                        <i class="fas fa-edit"></i>
+                    </button>
+                    ${u.role !== 'admin' ? `
+                        <button class="btn ${u.status === 'active' ? 'btn-danger-glow' : 'btn-success-glow'} btn-sm" onclick="${u.status === 'active' ? `banUser(${u.id})` : `unbanUser(${u.id})`}">
+                            <i class="fas ${u.status === 'active' ? 'fa-ban' : 'fa-unlock'}"></i>
+                        </button>
+                    ` : ''}
+                </div>
+            </div>
+        </div>
+    `).join('');
+    
+    const allOrdersDiv = document.getElementById('allOrdersList');
+    if (orders.length === 0) {
+        allOrdersDiv.innerHTML = '<p class="text-white-50 text-center">Chưa có đơn hàng nào</p>';
+    } else {
+        allOrdersDiv.innerHTML = orders.map(o => `
+            <div class="glass p-3 mb-2">
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+                    <div>
+                        <strong class="text-white">${o.productName}</strong>
+                        <span class="file-type-badge ${o.productType}">${o.productType.toUpperCase()}</span>
+                        <br>
+                        <span class="text-white-50 small">Người mua: ${o.username}</span>
+                        <span class="text-white-50 small ms-2">Mã: #${String(o.id).padStart(4, '0')}</span>
+                        <span class="text-white-50 small ms-2">${o.createdAt}</span>
+                    </div>
+                    <div>
+                        <span class="text-success fw-bold">${o.price.toLocaleString()}đ</span>
+                        <span class="badge bg-success ms-2">✅ Hoàn thành</span>
+                    </div>
+                </div>
+            </div>
+        `).join('');
+    }
+}
+
+// ============ EVENT LISTENERS ============
+document.getElementById('navAdmin').addEventListener('click', function(e) {
+    e.preventDefault();
+    if (currentUser && currentUser.role === 'admin') {
+        updateAdminPanel();
+        const modal = new bootstrap.Modal(document.getElementById('adminModal'));
+        modal.show();
+    } else if (!currentUser) {
+        showToast('Vui lòng đăng nhập!', 'warning');
+        openLoginModal();
+    } else {
+        showToast('Bạn không có quyền truy cập!', 'error');
+    }
+});
+
+document.getElementById('navBalance').addEventListener('click', function(e) {
+    e.preventDefault();
+    if (currentUser) {
+        if (currentUser.status === 'banned') {
+            showToast('Tài khoản đã bị khóa!', 'error');
+            return;
+        }
+        const modal = new bootstrap.Modal(document.getElementById('depositModal'));
+        modal.show();
+    } else {
+        showToast('Vui lòng đăng nhập!', 'warning');
+        openLoginModal();
+    }
+});
+
+document.getElementById('navHome').addEventListener('click', function(e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+document.getElementById('navContact').addEventListener('click', function(e) {
+    e.preventDefault();
+    document.getElementById('contactSection').scrollIntoView({ behavior: 'smooth' });
+});
+
+// ============ INIT ============
+window.onload = function() {
+    // Load dữ liệu
+    const loaded = loadData();
+    
+    if (loaded) {
+        showToast('✅ Đã tải dữ liệu từ bộ nhớ!', 'info');
+    }
+    
+    // KIỂM TRA SESSION - TỰ ĐỘNG ĐĂNG NHẬP NẾU CÓ SESSION
+    const sessionUser = loadSession();
+    if (sessionUser) {
+        currentUser = sessionUser;
+        showToast('🔄 Đã tự động đăng nhập!', 'info');
+    } else {
+        currentUser = null;
+    }
+    
+    renderProducts();
+    updateAdminPanel();
+    updateUI();
+    checkLoginRequired();
+    
+    console.log('🔄 Shop đã sẵn sàng');
+    if (currentUser) {
+        console.log('👤 Đang đăng nhập với:', currentUser.username);
+    } else {
+        console.log('🔐 Vui lòng đăng nhập để sử dụng dịch vụ');
+    }
+};
+
+// Auto save every 15 seconds
+setInterval(() => {
+    saveData();
+    // Cập nhật session nếu user đang đăng nhập
+    if (currentUser) {
+        saveSession(currentUser);
+    }
+}, 15000);
+
+// Save on page unload
+window.addEventListener('beforeunload', function() {
+    saveData();
+    if (currentUser) {
+        saveSession(currentUser);
+    }
+});
+
+console.log('🔐 Hệ thống bảo mật - Hỗ trợ tự động đăng nhập');
+</script>
+</body>
+</html>
